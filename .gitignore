@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Safety net: key material must never live in this (public!) repo
+private_key.txt
+issued_keys*.txt
