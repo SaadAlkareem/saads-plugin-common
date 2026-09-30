@@ -6,6 +6,8 @@ Shared [JUCE](https://juce.com) user module for Saads Instruments plugins:
 - **`saads::LookAndFeel`** — the house style: dark theme, Arabic typeface (passed in from the plugin's BinaryData), compact rotary knobs, halo'd buttons
 - **`saads::UnlockOverlay`** — the paste-your-key activation panel
 - **`saads::toArabicDigits` / `fromArabicDigits` / `makeWhiteLineArt`** — small helpers
+- **`saads::Brand` / `saads::BrandLookAndFeel` / `saads::Knob`** — a plugin's brand board as data (palette, typefaces, knob body and its ring geometry), the look and feel that draws knobs with a live glowing ring and pointer, dropdowns and menus from it, and a knob whose value glides and glows on hover
+- **`tools/cut_board.py`** — cuts a plugin's bitmaps out of its brand board, driven by the plugin's `Assets/brand/board.json`
 
 ## Using it in a plugin
 
@@ -29,3 +31,16 @@ python3 tools/keygen.py check ADANVERB KEY  # verify one
 ```
 
 Every issued key is logged to `saads-keys/issued_keys_<TAG>.txt`.
+
+## A plugin's brand board
+
+A board is one generated picture of the whole look. Put it in the plugin as `Assets/brand/board.png` and describe where each piece sits in `Assets/brand/board.json` (MaqamTune's is the example to copy):
+
+```
+python3 -m venv /tmp/v && /tmp/v/bin/pip install pillow numpy
+/tmp/v/bin/python modules/common/tools/cut_board.py Assets/brand/board.json --grid /tmp/grid.png  # read boxes off this
+/tmp/v/bin/python modules/common/tools/cut_board.py Assets/brand/board.json                       # cut into Assets/ui
+/tmp/v/bin/python modules/common/tools/cut_board.py Assets/brand/board.json --measure             # knob ring geometry
+```
+
+Then the plugin fills a `saads::Brand` (colours, typefaces, the knob image, the measured ring) and builds a `saads::BrandLookAndFeel` from it; knobs are `saads::Knob`. The look and feel keeps its own copy of the Brand (typefaces and images are reference-counted, so the copy is cheap); make the Brand once per process, not per editor - MaqamTune keeps it in a `SharedResourcePointer`.

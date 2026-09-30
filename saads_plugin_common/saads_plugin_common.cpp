@@ -15,3 +15,4 @@
 #include "ui/saads_Utilities.cpp"
 #include "ui/saads_LookAndFeel.cpp"
 #include "ui/saads_UnlockOverlay.cpp"
+#include "ui/saads_Brand.cpp"
