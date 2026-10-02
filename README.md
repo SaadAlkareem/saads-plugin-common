@@ -7,6 +7,7 @@ Shared [JUCE](https://juce.com) user module for Saads Instruments plugins:
 - **`saads::UnlockOverlay`** — the paste-your-key activation panel
 - **`saads::toArabicDigits` / `fromArabicDigits` / `makeWhiteLineArt`** — small helpers
 - **`saads::Brand` / `saads::BrandLookAndFeel` / `saads::Knob`** — a plugin's brand board as data (palette, typefaces, knob body and its ring geometry), the look and feel that draws knobs with a live glowing ring and pointer, dropdowns and menus from it, and a knob whose value glides and glows on hover
+- **`saads::tuning`** (`tuning/saads_PitchClassTuning.h`) — twelve pitch classes each moved -50..+50 cents, the maqam table (MaqamTune's, append-only) and keyboard quarter-tone sets. Header-only and JUCE-free, so engines and offline tools can include it directly
 - **`tools/cut_board.py`** — cuts a plugin's bitmaps out of its brand board, driven by the plugin's `Assets/brand/board.json`
 
 ## Using it in a plugin
